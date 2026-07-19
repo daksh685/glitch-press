@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glitch Press — Custom Tees, Printed Loud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink-black:#17151b;
+  --ink-black-2:#0f0d12;
+  --card:#1e1a24;
+  --paper:#f2efe8;
+  --coral:#ff4d2e;
+  --cyan:#00c2d1;
+  --yellow:#ffd23f;
+  --line: rgba(242,239,232,0.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(255,77,46,0.10), transparent 32%),
+    radial-gradient(circle at 88% 12%, rgba(0,194,209,0.10), transparent 30%),
+    radial-gradient(circle at 50% 90%, rgba(255,210,63,0.06), transparent 40%),
+    var(--ink-black);
+  color:var(--paper);
+  font-family:'Space Mono', monospace;
+  overflow-x:hidden;
+}
+h1,h2,h3,.display{
+  font-family:'Archivo Black', sans-serif;
+  text-transform:uppercase;
+  line-height:0.95;
+  letter-spacing:-0.01em;
+  margin:0;
+}
+a{color:inherit;}
+img{max-width:100%;display:block;}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+}
+
+/* halftone texture over a faint print-spec grid */
+.halftone{
+  background-image:
+    radial-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(rgba(242,239,232,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242,239,232,0.045) 1px, transparent 1px);
+  background-size:14px 14px, 64px 64px, 64px 64px;
+  background-position:0 0, 0 0, 0 0;
+}
+
+/* registration mark */
+.regmark{ width:22px;height:22px;position:relative;flex-shrink:0; }
+.regmark::before,.regmark::after{ content:"";position:absolute;background:var(--coral); }
+.regmark::before{ top:0;left:50%;width:1px;height:100%;transform:translateX(-50%); }
+.regmark::after{ left:0;top:50%;height:1px;width:100%;transform:translateY(-50%); }
+.regmark span{ position:absolute;inset:0;border:1px solid var(--coral);border-radius:50%; }
+.regmark.small{width:16px;height:16px;}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 6vw;
+  background:rgba(23,21,27,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.logo{font-size:22px;letter-spacing:-0.02em;font-family:'Archivo Black',sans-serif;text-decoration:none;}
+.logo span{color:var(--coral);}
+nav ul{list-style:none;display:flex;gap:28px;margin:0;padding:0;font-size:13px;}
+nav ul a{text-decoration:none;position:relative;padding-bottom:4px;}
+nav ul a:hover, nav ul a.active{color:var(--coral);}
+nav ul a.active{border-bottom:2px solid var(--coral);}
+.cta-btn{
+  background:var(--coral);color:var(--ink-black);
+  font-family:'Archivo Black',sans-serif;
+  font-size:13px;text-transform:uppercase;
+  padding:10px 18px;border:none;cursor:pointer;
+  text-decoration:none;display:inline-block;
+  transition:transform .15s ease, background .15s ease;
+}
+.cta-btn:hover{background:var(--yellow); transform:translate(-2px,-2px);}
+.cta-btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+  outline:2px solid var(--cyan); outline-offset:3px;
+}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--paper);
+  font-family:'Space Mono',monospace;padding:8px 10px;cursor:pointer;}
+
+/* HERO (home) */
+.hero{
+  position:relative;
+  padding:14vh 6vw 12vh;
+  display:flex;flex-direction:column;gap:28px;
+  border-bottom:1px solid var(--line);
+}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:.15em;color:var(--cyan);
+}
+.hero h1{ font-size:clamp(44px,10vw,128px); }
+.glitch-word{
+  color:var(--ink-black); -webkit-text-stroke:2px var(--paper);
+  position:relative;display:inline-block;
+}
+.glitch-word:hover{ animation:glitch 0.4s steps(2,end) 2; }
+@keyframes glitch{
+  0%{ transform:translate(0,0); text-shadow:2px 0 var(--coral), -2px 0 var(--cyan);}
+  50%{ transform:translate(-2px,2px); text-shadow:-3px 0 var(--coral), 3px 0 var(--cyan);}
+  100%{ transform:translate(0,0); text-shadow:2px 0 var(--coral), -2px 0 var(--cyan);}
+}
+.hero-sub{ display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap; }
+.hero-copy{max-width:420px;font-size:15px;line-height:1.6;color:rgba(242,239,232,0.75);}
+.swatch-row{display:flex;gap:10px;margin-top:18px;}
+.swatch{ width:34px;height:34px;border-radius:50%;border:2px solid var(--ink-black-2); box-shadow:0 0 0 1px var(--line); }
+
+/* Page header (non-home pages) */
+.page-header{
+  position:relative;
+  padding:12vh 6vw 8vh;border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(circle at 88% 0%, rgba(255,77,46,0.16), transparent 45%),
+    radial-gradient(circle at 100% 40%, rgba(0,194,209,0.14), transparent 40%);
+}
+.page-header h1{font-size:clamp(38px,8vw,90px);}
+.page-header p{max-width:460px;font-size:15px;line-height:1.6;color:rgba(242,239,232,0.7);margin-top:18px;}
+.page-header .swatch-row{margin-top:26px;}
+
+/* MARQUEE */
+.marquee{
+  border-bottom:1px solid var(--line);
+  background:var(--paper);color:var(--ink-black);
+  overflow:hidden;white-space:nowrap;padding:10px 0;
+}
+.marquee-track{
+  display:inline-block;font-family:'Archivo Black',sans-serif;
+  font-size:14px;letter-spacing:.05em;animation:scroll 18s linear infinite;
+}
+.marquee-track span{margin:0 22px;}
+@keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+/* SECTION generic */
+section{padding:10vh 6vw;border-bottom:1px solid var(--line);}
+.section-head{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:56px;gap:20px;flex-wrap:wrap;
+}
+.section-head h2{font-size:clamp(32px,5vw,56px);}
+.section-tag{font-size:12px;color:var(--cyan);letter-spacing:.15em;}
+
+/* PROCESS */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);}
+.step{background:var(--ink-black);padding:32px 24px;min-height:220px;position:relative;}
+.step-num{font-family:'Archivo Black',sans-serif;font-size:44px;color:var(--coral);opacity:.9;}
+.step h3{font-size:18px;margin:14px 0 10px;}
+.step p{font-size:13px;line-height:1.6;color:rgba(242,239,232,0.65);margin:0;}
+
+/* SERVICES / PRODUCT CARDS */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);}
+.service-card{ background:var(--ink-black-2);padding:36px 28px; border-left:4px solid transparent; transition:background .2s ease, border-color .2s ease; }
+.service-card:hover{background:var(--card);}
+.services .service-card:nth-child(1){border-left-color:var(--coral);}
+.services .service-card:nth-child(2){border-left-color:var(--cyan);}
+.services .service-card:nth-child(3){border-left-color:var(--yellow);}
+.ink-dot{width:16px;height:16px;border-radius:50%;margin-bottom:18px;}
+.service-card h3{font-size:20px;margin-bottom:10px;}
+.service-card p{font-size:13px;line-height:1.6;color:rgba(242,239,232,0.65);margin:0 0 14px;}
+.price-tag{font-size:12px;color:var(--yellow);letter-spacing:.05em;}
+
+/* GALLERY */
+.gallery{ display:grid;grid-template-columns:repeat(4,1fr);gap:14px; }
+.tee{
+  aspect-ratio:3/4;position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;padding:14px;
+  font-family:'Archivo Black',sans-serif;font-size:13px;border:1px solid var(--line);
+}
+.tee span{position:relative;z-index:2;}
+.tee::after{content:"";position:absolute;inset:0;opacity:.5;}
+.t1{background:#2a1a3d;} .t1::after{background:radial-gradient(circle at 30% 20%, var(--coral), transparent 60%);}
+.t2{background:#0d2b2e;} .t2::after{background:radial-gradient(circle at 70% 30%, var(--cyan), transparent 60%);}
+.t3{background:#332405;} .t3::after{background:radial-gradient(circle at 40% 70%, var(--yellow), transparent 60%);}
+.t4{background:#2b1015;} .t4::after{background:radial-gradient(circle at 60% 60%, var(--coral), transparent 60%);}
+.t5{background:#12233d;} .t5::after{background:radial-gradient(circle at 50% 40%, var(--cyan), transparent 60%);}
+.t6{background:#3d1a2a;} .t6::after{background:radial-gradient(circle at 60% 30%, var(--coral), transparent 60%);}
+.t7{background:#333305;} .t7::after{background:radial-gradient(circle at 40% 60%, var(--yellow), transparent 60%);}
+.t8{background:#1a2a3d;} .t8::after{background:radial-gradient(circle at 30% 50%, var(--cyan), transparent 60%);}
+
+/* CTA FOOTER */
+.final-cta{ text-align:center;padding:14vh 6vw;border-bottom:none; }
+.final-cta h2{ font-size:clamp(40px,9vw,110px); margin-bottom:24px; }
+.final-cta .hero-copy{margin:0 auto 32px;text-align:left;}
+.final-cta .cta-btn{font-size:16px;padding:16px 32px;}
+
+footer{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:28px 6vw;font-size:12px;color:rgba(242,239,232,0.5);flex-wrap:wrap;gap:12px;
+}
+footer a{text-decoration:underline;}
+
+/* ===== SHOP PAGE ===== */
+.filters{ display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px; }
+.filter-btn{
+  background:transparent;border:1px solid var(--line);color:var(--paper);
+  font-family:'Space Mono',monospace;font-size:12px;text-transform:uppercase;
+  padding:9px 16px;cursor:pointer;letter-spacing:.05em;
+}
+.filter-btn:hover{border-color:var(--coral);}
+.filter-btn.active{background:var(--paper);color:var(--ink-black);border-color:var(--paper);}
+.product-grid{ display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line); }
+.product-card{ background:var(--ink-black-2);padding:0 0 24px;display:flex;flex-direction:column;border-left:4px solid transparent; }
+.product-card[data-category="screen"]{border-left-color:var(--coral);}
+.product-card[data-category="dtf"]{border-left-color:var(--cyan);}
+.product-card[data-category="puff"]{border-left-color:var(--yellow);}
+.product-swatch{
+  aspect-ratio:4/3;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Archivo Black',sans-serif;font-size:15px;
+  border-bottom:1px solid var(--line);
+}
+.product-swatch::after{content:"";position:absolute;inset:0;opacity:.55;}
+.product-card .body{padding:20px 24px 0;}
+.product-card h3{font-size:18px;margin-bottom:8px;}
+.product-card p{font-size:13px;color:rgba(242,239,232,0.65);line-height:1.6;margin:0 0 12px;}
+.product-card .price-tag{font-size:14px;color:var(--yellow);font-family:'Archivo Black',sans-serif;}
+
+/* Quote calculator */
+.calculator{
+  background:var(--ink-black-2);border:1px solid var(--line);
+  padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:40px;
+}
+.calc-field{margin-bottom:22px;}
+.calc-field label{display:block;font-size:12px;letter-spacing:.08em;color:var(--cyan);margin-bottom:8px;text-transform:uppercase;}
+.calc-field select, .calc-field input[type=number]{
+  width:100%;background:var(--ink-black);border:1px solid var(--line);color:var(--paper);
+  font-family:'Space Mono',monospace;font-size:15px;padding:12px 14px;
+}
+.calc-field input[type=range]{width:100%;accent-color:var(--coral);}
+.range-value{font-family:'Archivo Black',sans-serif;font-size:28px;color:var(--coral);margin-top:6px;}
+.calc-result{
+  background:var(--ink-black);border:1px dashed var(--line);padding:28px;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;
+}
+.calc-result .label{font-size:12px;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;}
+.calc-result .amount{font-family:'Archivo Black',sans-serif;font-size:56px;color:var(--yellow);}
+.calc-result .per-unit{font-size:13px;color:rgba(242,239,232,0.6);}
+
+/* ===== ABOUT PAGE ===== */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);}
+.stat{background:var(--ink-black);padding:32px 24px;text-align:center;border-top:3px solid var(--coral);}
+.stat:nth-child(2){border-top-color:var(--cyan);}
+.stat:nth-child(3){border-top-color:var(--yellow);}
+.stat:nth-child(4){border-top-color:var(--coral);}
+.stat .num{font-family:'Archivo Black',sans-serif;font-size:44px;color:var(--coral);}
+.stat .label{font-size:12px;color:rgba(242,239,232,0.6);margin-top:6px;text-transform:uppercase;letter-spacing:.05em;}
+.split{display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:start;}
+.split p{font-size:15px;line-height:1.75;color:rgba(242,239,232,0.75);margin:0 0 18px;}
+.value-list{list-style:none;margin:0;padding:0;}
+.value-list li{
+  border-top:1px solid var(--line);padding:20px 0;display:flex;gap:18px;align-items:baseline;
+}
+.value-list li:last-child{border-bottom:1px solid var(--line);}
+.value-list .vnum{font-family:'Archivo Black',sans-serif;color:var(--cyan);font-size:14px;}
+.value-list li:nth-child(1) .vnum{color:var(--coral);}
+.value-list li:nth-child(3) .vnum{color:var(--yellow);}
+.value-list h3{font-size:16px;margin-bottom:6px;}
+.value-list p{font-size:13px;margin:0;color:rgba(242,239,232,0.6);}
+
+/* ===== CONTACT PAGE ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+.contact-info .regmark{margin-bottom:14px;}
+.info-block{margin-bottom:32px;}
+.info-block .k{font-size:12px;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
+.info-block .v{font-size:16px;}
+.info-block a{text-decoration:underline;}
+form{display:flex;flex-direction:column;gap:20px;}
+.field label{display:block;font-size:12px;letter-spacing:.08em;color:var(--cyan);margin-bottom:8px;text-transform:uppercase;}
+.field input, .field textarea, .field select{
+  width:100%;background:var(--ink-black-2);border:1px solid var(--line);color:var(--paper);
+  font-family:'Space Mono',monospace;font-size:15px;padding:13px 14px;
+}
+.field textarea{resize:vertical;min-height:120px;}
+.field.error input, .field.error textarea{border-color:var(--coral);}
+.field .err-msg{color:var(--coral);font-size:12px;margin-top:6px;display:none;}
+.field.error .err-msg{display:block;}
+.submit-row{display:flex;align-items:center;gap:18px;}
+.form-status{font-size:13px;color:var(--yellow);display:none;}
+.form-status.show{display:inline-block;}
+
+@media (max-width:860px){
+  nav ul{display:none;}
+  .menu-toggle{display:inline-block;}
+  .process{grid-template-columns:1fr 1fr;}
+  .services{grid-template-columns:1fr;}
+  .gallery{grid-template-columns:1fr 1fr;}
+  .hero-sub{flex-direction:column;align-items:flex-start;}
+  .product-grid{grid-template-columns:1fr 1fr;}
+  .calculator{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .split{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+}
+@media (max-width:520px){
+  .product-grid{grid-template-columns:1fr;}
+  .gallery{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+<body class="halftone">
+
+<nav>
+  <a href="#home" class="logo">GLITCH<span>_</span>PRESS</a>
+  <ul>
+    <li><a href="#home" data-page="home">Home</a></li>
+    <li><a href="#shop" data-page="shop">Shop</a></li>
+    <li><a href="#about" data-page="about">About</a></li>
+    <li><a href="#contact" data-page="contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="cta-btn">Get a Quote</a>
+  <button class="menu-toggle" id="menuToggle">MENU</button>
+</nav>
+
+<div id="page-home" class="page">
+<section class="hero">
+  <div class="eyebrow">
+    <div class="regmark"><span></span></div>
+    CUSTOM SCREEN &amp; DTF PRINTING — EST. 2026
+  </div>
+  <h1>Your art.<br><span class="glitch-word">Our press.</span><br>No two runs alike.</h1>
+  <div class="hero-sub">
+    <p class="hero-copy">
+      We print small-batch, made-to-order tees for brands who don't want to look like everyone else. Upload your design, pick your ink, get it in hand in days — not months.
+    </p>
+    <div>
+      <a href="#shop" class="cta-btn">Start Your Order</a>
+      <div class="swatch-row">
+        <div class="swatch" style="background:var(--coral)"></div>
+        <div class="swatch" style="background:var(--cyan)"></div>
+        <div class="swatch" style="background:var(--yellow)"></div>
+        <div class="swatch" style="background:var(--paper)"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>NO MINIMUMS ON RUSH ORDERS</span><span>·</span>
+    <span>SCREEN PRINT + DTF + PUFF INK</span><span>·</span>
+    <span>SHIPPED IN 5–7 DAYS</span><span>·</span>
+    <span>NO MINIMUMS ON RUSH ORDERS</span><span>·</span>
+    <span>SCREEN PRINT + DTF + PUFF INK</span><span>·</span>
+    <span>SHIPPED IN 5–7 DAYS</span><span>·</span>
+  </div>
+</div>
+
+<section id="process">
+  <div class="section-head">
+    <h2>How it<br>gets made</h2>
+    <div class="section-tag">FOUR STEPS. ZERO GUESSWORK.</div>
+  </div>
+  <div class="process">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Upload Art</h3>
+      <p>Drop your design or sketch — we'll clean up files and separate colors for you if needed.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>We Screen It</h3>
+      <p>Each color gets its own screen, burned and registered by hand in our shop.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>We Press It</h3>
+      <p>Blanks get pressed one at a time — plastisol, water-based, or DTF, your call.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>You Rock It</h3>
+      <p>Cured, folded, and shipped straight to your door or your customers' doors.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Pick your<br>ink, pick your run</h2>
+    <div class="section-tag"><a href="#shop" style="text-decoration:underline;">SEE FULL SHOP →</a></div>
+  </div>
+  <div class="services">
+    <div class="service-card">
+      <div class="ink-dot" style="background:var(--coral)"></div>
+      <h3>Screen Printing</h3>
+      <p>The real deal for bold, flat color and big orders. Best for 25+ pieces, one design.</p>
+      <div class="price-tag">FROM $6 / SHIRT</div>
+    </div>
+    <div class="service-card">
+      <div class="ink-dot" style="background:var(--cyan)"></div>
+      <h3>DTF Transfers</h3>
+      <p>Full-color, photo-real prints with no minimum. Perfect for drops and one-offs.</p>
+      <div class="price-tag">FROM $9 / SHIRT</div>
+    </div>
+    <div class="service-card">
+      <div class="ink-dot" style="background:var(--yellow)"></div>
+      <h3>Bulk &amp; Merch Runs</h3>
+      <p>Team merch, event tees, brand drops. We handle sizing, bagging, and shipping.</p>
+      <div class="price-tag">CUSTOM QUOTE</div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-head">
+    <h2>Fresh off<br>the press</h2>
+    <div class="section-tag">RECENT RUNS</div>
+  </div>
+  <div class="gallery">
+    <div class="tee t1"><span>Midnight Drop, ×48</span></div>
+    <div class="tee t2"><span>Campus Fest, ×200</span></div>
+    <div class="tee t3"><span>Solo Artist Merch, ×30</span></div>
+    <div class="tee t4"><span>Skate Crew, ×75</span></div>
+  </div>
+</section>
+
+<section class="final-cta" id="quote">
+  <h2>Let's press<br>something.</h2>
+  <p class="hero-copy" style="margin:0 auto 32px;text-align:left;max-width:380px;">
+    Send us your art and a headcount — we'll get back to you with pricing same day.
+  </p>
+  <a href="#contact" class="cta-btn">Get In Touch</a>
+</section>
+</div>
+
+<div id="page-shop" class="page" hidden>
+<div class="page-header">
+  <div class="eyebrow">
+    <div class="regmark"><span></span></div>
+    THE SHOP
+  </div>
+  <h1>Every method.<br><span class="glitch-word">Every run size.</span></h1>
+  <p>From a one-off gift tee to a 500-piece merch drop — pick a print method below, or use the calculator to ballpark your order.</p>
+  <div class="swatch-row">
+    <div class="swatch" style="background:var(--coral)"></div>
+    <div class="swatch" style="background:var(--cyan)"></div>
+    <div class="swatch" style="background:var(--yellow)"></div>
+    <div class="swatch" style="background:var(--paper)"></div>
+  </div>
+</div>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>SCREEN PRINT</span><span>·</span>
+    <span>DTF TRANSFER</span><span>·</span>
+    <span>PUFF INK</span><span>·</span>
+    <span>SCREEN PRINT</span><span>·</span>
+    <span>DTF TRANSFER</span><span>·</span>
+    <span>PUFF INK</span><span>·</span>
+  </div>
+</div>
+
+<section>
+  <div class="section-head">
+    <h2>Print<br>methods</h2>
+    <div class="section-tag">FILTER BY METHOD</div>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="screen">Screen Print</button>
+    <button class="filter-btn" data-filter="dtf">DTF Transfer</button>
+    <button class="filter-btn" data-filter="puff">Puff Ink</button>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="product-card" data-category="screen">
+      <div class="product-swatch t1"><span>Classic Tee</span></div>
+      <div class="body">
+        <h3>Screen Print — Classic Tee</h3>
+        <p>Flat, bold color on 100% cotton. Our most popular option for team and brand runs.</p>
+        <div class="price-tag">FROM $6.00 / SHIRT</div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="screen">
+      <div class="product-swatch t2"><span>Long Sleeve</span></div>
+      <div class="body">
+        <h3>Screen Print — Long Sleeve</h3>
+        <p>Same ink, more coverage. Great for fall drops and event merch.</p>
+        <div class="price-tag">FROM $9.50 / SHIRT</div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="dtf">
+      <div class="product-swatch t3"><span>Photo Tee</span></div>
+      <div class="body">
+        <h3>DTF — Full Color Photo Tee</h3>
+        <p>Gradient-safe, photo-real prints. No minimums — order a single shirt.</p>
+        <div class="price-tag">FROM $9.00 / SHIRT</div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="dtf">
+      <div class="product-swatch t4"><span>Hoodie</span></div>
+      <div class="body">
+        <h3>DTF — Hoodie</h3>
+        <p>Full-color art on heavyweight fleece. Popular for solo artist merch.</p>
+        <div class="price-tag">FROM $19.00 / HOODIE</div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="puff" style="grid-column:span 1;">
+      <div class="product-swatch t7"><span>Puff Logo Tee</span></div>
+      <div class="body">
+        <h3>Puff Ink — Logo Tee</h3>
+        <p>Raised, textured print for logos and lettering that want to stand off the shirt.</p>
+        <div class="price-tag">FROM $11.00 / SHIRT</div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="puff">
+      <div class="product-swatch t8"><span>Puff Crewneck</span></div>
+      <div class="body">
+        <h3>Puff Ink — Crewneck</h3>
+        <p>Bold, tactile branding for crewnecks. Best for small logo placements.</p>
+        <div class="price-tag">FROM $17.00 / CREWNECK</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Ballpark<br>your order</h2>
+    <div class="section-tag">ESTIMATE, NOT A FINAL QUOTE</div>
+  </div>
+
+  <div class="calculator">
+    <div>
+      <div class="calc-field">
+        <label for="calcMethod">Print method</label>
+        <select id="calcMethod">
+          <option value="screen">Screen Printing</option>
+          <option value="dtf">DTF Transfer</option>
+          <option value="puff">Puff Ink</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label for="calcColors">Number of ink colors (screen print only)</label>
+        <select id="calcColors">
+          <option value="1">1 color</option>
+          <option value="2">2 colors</option>
+          <option value="3">3 colors</option>
+          <option value="4">4+ colors</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label for="calcQty">Quantity: <span id="calcQtyValue">50</span> shirts</label>
+        <input type="range" id="calcQty" min="1" max="300" value="50" step="1">
+      </div>
+    </div>
+    <div class="calc-result">
+      <div class="label">Estimated Total</div>
+      <div class="amount" id="calcAmount">$300</div>
+      <div class="per-unit" id="calcPerUnit">$6.00 per shirt · 50 pcs</div>
+      <p style="font-size:12px;color:rgba(242,239,232,0.55);margin-top:14px;">
+        Bulk discounts kick in at 25, 50, 100, and 200+ pieces. Final pricing depends on blank garment and artwork complexity.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <h2>Ready to<br>lock it in?</h2>
+  <p class="hero-copy" style="margin:0 auto 32px;text-align:left;max-width:380px;">
+    Send your estimate over and we'll turn it into a real quote within one business day.
+  </p>
+  <a href="#contact" class="cta-btn">Send My Estimate</a>
+</section>
+</div>
+
+<div id="page-about" class="page" hidden>
+<div class="page-header">
+  <div class="eyebrow">
+    <div class="regmark"><span></span></div>
+    ABOUT US
+  </div>
+  <h1>Printed by hand.<br><span class="glitch-word">Run by us.</span></h1>
+  <p>We started Glitch Press because every t-shirt printer we ordered from either took three weeks or made our art look flat. So we built the shop we wished existed.</p>
+  <div class="swatch-row">
+    <div class="swatch" style="background:var(--coral)"></div>
+    <div class="swatch" style="background:var(--cyan)"></div>
+    <div class="swatch" style="background:var(--yellow)"></div>
+    <div class="swatch" style="background:var(--paper)"></div>
+  </div>
+</div>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>ONE SHOP FLOOR</span><span>·</span>
+    <span>NO OUTSOURCED FACTORIES</span><span>·</span>
+    <span>HAND-BURNED SCREENS</span><span>·</span>
+    <span>ONE SHOP FLOOR</span><span>·</span>
+    <span>NO OUTSOURCED FACTORIES</span><span>·</span>
+    <span>HAND-BURNED SCREENS</span><span>·</span>
+  </div>
+</div>
+
+<section>
+  <div class="stats-row">
+    <div class="stat"><div class="num">2026</div><div class="label">Founded</div></div>
+    <div class="stat"><div class="num">3</div><div class="label">Print Methods</div></div>
+    <div class="stat"><div class="num">5–7</div><div class="label">Days to Ship</div></div>
+    <div class="stat"><div class="num">1</div><div class="label">Minimum Order</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>The<br>short version</h2>
+    <div class="section-tag">OUR STORY</div>
+  </div>
+  <div class="split">
+    <div>
+      <p>Glitch Press runs out of a single shop floor — no outsourced factories, no faceless print-on-demand queue. Every screen is burned by hand, every design is checked by a person before it hits a blank, and every order ships from the same building it was printed in.</p>
+      <p>We built this for the artists, small labels, campus orgs, and crews who got tired of choosing between "cheap" and "actually looks good." You shouldn't have to pick.</p>
+      <p>Whether it's a single test print for a new logo or a 300-piece run for a festival, it goes through the same hands and the same quality check before it leaves.</p>
+    </div>
+    <ul class="value-list">
+      <li>
+        <span class="vnum">A</span>
+        <div><h3>No minimums</h3><p>Order one shirt or three hundred — the process doesn't change.</p></div>
+      </li>
+      <li>
+        <span class="vnum">B</span>
+        <div><h3>Real turnaround times</h3><p>What we quote is what you get. No surprise delays.</p></div>
+      </li>
+      <li>
+        <span class="vnum">C</span>
+        <div><h3>Color-accurate printing</h3><p>What you upload is what gets pressed — we match ink to your file, not the other way around.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="final-cta">
+  <h2>Come see<br>the shop.</h2>
+  <p class="hero-copy" style="margin:0 auto 32px;text-align:left;max-width:380px;">
+    Got questions about materials, methods, or timelines? We're happy to walk you through it.
+  </p>
+  <a href="#contact" class="cta-btn">Talk To Us</a>
+</section>
+</div>
+
+<div id="page-contact" class="page" hidden>
+<div class="page-header">
+  <div class="eyebrow">
+    <div class="regmark"><span></span></div>
+    GET IN TOUCH
+  </div>
+  <h1>Let's press<br><span class="glitch-word">something.</span></h1>
+  <p>Send your art, your headcount, or just a question. We reply within one business day.</p>
+  <div class="swatch-row">
+    <div class="swatch" style="background:var(--coral)"></div>
+    <div class="swatch" style="background:var(--cyan)"></div>
+    <div class="swatch" style="background:var(--yellow)"></div>
+    <div class="swatch" style="background:var(--paper)"></div>
+  </div>
+</div>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>REPLIES WITHIN 1 BUSINESS DAY</span><span>·</span>
+    <span>QUOTES SAME DAY</span><span>·</span>
+    <span>NO BOTS, REAL HUMANS</span><span>·</span>
+    <span>REPLIES WITHIN 1 BUSINESS DAY</span><span>·</span>
+    <span>QUOTES SAME DAY</span><span>·</span>
+    <span>NO BOTS, REAL HUMANS</span><span>·</span>
+  </div>
+</div>
+
+<section>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="info-block">
+        <div class="k">Email</div>
+        <div class="v"><a href="mailto:hello@glitchpress.co">hello@glitchpress.co</a></div>
+      </div>
+      <div class="info-block">
+        <div class="k">Response Time</div>
+        <div class="v">Within 1 business day</div>
+      </div>
+      <div class="info-block">
+        <div class="k">Order Turnaround</div>
+        <div class="v">5–7 days from art approval</div>
+      </div>
+      <div class="info-block">
+        <div class="k">Follow The Shop</div>
+        <div class="v">@glitchpress on Instagram</div>
+      </div>
+    </div>
+
+    <form id="contactForm" novalidate>
+      <div class="field" id="fieldName">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="What should we call you?">
+        <div class="err-msg">Tell us what to call you.</div>
+      </div>
+      <div class="field" id="fieldEmail">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@email.com">
+        <div class="err-msg">Enter a valid email.</div>
+      </div>
+      <div class="field">
+        <label for="orderType">What are you looking for?</label>
+        <select id="orderType" name="orderType">
+          <option>Custom design run</option>
+          <option>Bulk / merch order</option>
+          <option>Just a question</option>
+        </select>
+      </div>
+      <div class="field" id="fieldMessage">
+        <label for="message">Details</label>
+        <textarea id="message" name="message" placeholder="Tell us about your design, quantity, and timeline."></textarea>
+        <div class="err-msg">Give us a few more details.</div>
+      </div>
+      <div class="submit-row">
+        <button type="submit" class="cta-btn">Send Message</button>
+        <span class="form-status" id="formStatus"></span>
+      </div>
+    </form>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="regmark small"><span></span></div>
+    GLITCH PRESS — PRINTED, NOT PROMISED.
+  </div>
+  <div>© 2026. ALL RUNS FINAL.</div>
+</footer>
+
+<script>
+// ===== Mobile nav toggle =====
+const toggle = document.getElementById('menuToggle');
+const navList = document.querySelector('nav ul');
+if (toggle && navList) {
+  toggle.addEventListener('click', () => {
+    const open = navList.style.display === 'flex';
+    navList.style.display = open ? 'none' : 'flex';
+    navList.style.cssText += 'flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#17151b;padding:20px 6vw;border-bottom:1px solid rgba(242,239,232,0.18);';
+  });
+}
+
+// ===== Shop: product filters =====
+const filterBtns = document.querySelectorAll('.filter-btn');
+const productCards = document.querySelectorAll('.product-card');
+if (filterBtns.length) {
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const category = btn.dataset.filter;
+      productCards.forEach(card => {
+        const show = category === 'all' || card.dataset.category === category;
+        card.style.display = show ? 'flex' : 'none';
+      });
+    });
+  });
+}
+
+// ===== Shop: quote calculator =====
+const calcMethod = document.getElementById('calcMethod');
+const calcQty = document.getElementById('calcQty');
+const calcQtyValue = document.getElementById('calcQtyValue');
+const calcColors = document.getElementById('calcColors');
+const calcAmount = document.getElementById('calcAmount');
+const calcPerUnit = document.getElementById('calcPerUnit');
+
+const BASE_PRICE = { screen: 6, dtf: 9, puff: 11 };
+
+function runCalculator() {
+  if (!calcMethod || !calcQty || !calcAmount) return;
+  const method = calcMethod.value;
+  const qty = parseInt(calcQty.value, 10) || 1;
+  const colors = parseInt(calcColors.value, 10) || 1;
+
+  let unitPrice = BASE_PRICE[method];
+  // screen printing scales with color count (extra screens); DTF/puff are flat regardless of colors
+  if (method === 'screen') {
+    unitPrice += Math.max(0, colors - 1) * 0.75;
+  }
+  // bulk discount curve
+  let discount = 0;
+  if (qty >= 200) discount = 0.25;
+  else if (qty >= 100) discount = 0.18;
+  else if (qty >= 50) discount = 0.12;
+  else if (qty >= 25) discount = 0.06;
+
+  unitPrice = unitPrice * (1 - discount);
+  const total = unitPrice * qty;
+
+  calcAmount.textContent = '$' + total.toFixed(0);
+  calcPerUnit.textContent = '$' + unitPrice.toFixed(2) + ' per shirt · ' + qty + ' pcs';
+  calcQtyValue.textContent = qty;
+}
+
+if (calcMethod) {
+  [calcMethod, calcQty, calcColors].forEach(el => el && el.addEventListener('input', runCalculator));
+  runCalculator();
+}
+
+// ===== Contact form validation (no backend — simulates a successful submit) =====
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+
+    const fields = [
+      { id: 'name', check: v => v.trim().length > 1, msg: 'Tell us what to call you.' },
+      { id: 'email', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), msg: 'Enter a valid email.' },
+      { id: 'message', check: v => v.trim().length > 9, msg: 'Give us a few more details.' },
+    ];
+
+    fields.forEach(f => {
+      const input = document.getElementById(f.id);
+      const wrapper = input.closest('.field');
+      if (!f.check(input.value)) {
+        wrapper.classList.add('error');
+        valid = false;
+      } else {
+        wrapper.classList.remove('error');
+      }
+    });
+
+    const status = document.getElementById('formStatus');
+    if (valid) {
+      status.textContent = "Sent — we'll reply within one business day.";
+      status.classList.add('show');
+      contactForm.reset();
+    } else {
+      status.textContent = '';
+      status.classList.remove('show');
+    }
+  });
+}
+
+
+// ===== Single-page router (click-based, no reliance on hash reload) =====
+const PAGES = ['home','shop','about','contact'];
+
+function showPage(id) {
+  if (!PAGES.includes(id)) id = 'home';
+  document.querySelectorAll('.page').forEach(p => {
+    p.hidden = p.id !== ('page-' + id);
+  });
+  document.querySelectorAll('a[data-page]').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === id);
+  });
+  window.scrollTo(0, 0);
+  // Close the mobile menu after a selection, if it's open
+  if (navList && navList.style.display === 'flex') {
+    navList.style.display = 'none';
+  }
+}
+
+// Intercept every in-page link that points at one of our four pages,
+// so navigation never depends on the browser reloading a hash URL.
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  const target = a.getAttribute('href').slice(1);
+  if (PAGES.includes(target)) {
+    a.setAttribute('data-page', target);
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      showPage(target);
+    });
+  }
+});
+
+showPage('home');
+
+</script>
+</body>
+</html>
